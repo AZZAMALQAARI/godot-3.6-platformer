@@ -1,0 +1,114 @@
+[gd_scene load_steps=7 format=2]
+
+[ext_resource path="res://Scripts/PracticeTypes/MatchingPractice.gd" type="Script" id=1]
+[ext_resource path="res://Sprites/Adding Button Pressed.png" type="Texture" id=2]
+[ext_resource path="res://Sprites/Adding Button.png" type="Texture" id=3]
+[ext_resource path="res://JosefinSans-Regular.ttf" type="DynamicFontData" id=4]
+
+[sub_resource type="DynamicFont" id=1]
+size = 50
+use_filter = true
+font_data = ExtResource( 4 )
+
+[sub_resource type="DynamicFont" id=2]
+size = 80
+use_filter = true
+font_data = ExtResource( 4 )
+
+[node name="MatchingPractice" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource( 1 )
+
+[node name="ColorRect" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color( 0.137255, 0.105882, 0.156863, 1 )
+
+[node name="ExitButton" type="TextureButton" parent="."]
+modulate = Color( 0.788235, 0.952941, 1, 1 )
+margin_left = 24.0
+margin_top = 24.0
+margin_right = 94.0
+margin_bottom = 94.0
+texture_normal = ExtResource( 3 )
+texture_pressed = ExtResource( 2 )
+expand = true
+
+[node name="CardsLeftLabel" type="Label" parent="."]
+margin_right = 1080.0
+margin_bottom = 100.0
+custom_fonts/font = SubResource( 1 )
+align = 1
+valign = 1
+autowrap = true
+
+[node name="QuestionsContainer" type="ScrollContainer" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_top = 192.0
+margin_right = -550.0
+margin_bottom = -295.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+follow_focus = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="QuestionsContainer"]
+size_flags_vertical = 2
+
+[node name="AnswersContainer" type="ScrollContainer" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = 560.0
+margin_top = 192.0
+margin_bottom = -295.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+follow_focus = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="AnswersContainer"]
+size_flags_vertical = 2
+
+[node name="Tween" type="Tween" parent="."]
+
+[node name="EndPracticePage" type="Control" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = -1296.0
+margin_right = -1296.0
+
+[node name="ColorRect" type="ColorRect" parent="EndPracticePage"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color( 0.0823529, 0.0823529, 0.0823529, 1 )
+
+[node name="Label" type="Label" parent="EndPracticePage"]
+margin_top = 236.0
+margin_right = 1080.0
+margin_bottom = 636.0
+custom_fonts/font = SubResource( 2 )
+align = 1
+valign = 1
+autowrap = true
+
+[node name="RepracticeButton" type="TextureButton" parent="EndPracticePage"]
+margin_left = 661.104
+margin_top = 1432.39
+margin_right = 861.104
+margin_bottom = 1632.39
+texture_normal = ExtResource( 3 )
+texture_pressed = ExtResource( 2 )
+expand = true
+
+[node name="MenuButton" type="TextureButton" parent="EndPracticePage"]
+margin_left = 229.104
+margin_top = 1432.39
+margin_right = 429.104
+margin_bottom = 1632.39
+texture_normal = ExtResource( 3 )
+texture_pressed = ExtResource( 2 )
+expand = true
+
+[connection signal="pressed" from="ExitButton" to="." method="_on_ExitButton_pressed"]
+[connection signal="pressed" from="EndPracticePage/RepracticeButton" to="." method="_on_RepracticeButton_pressed"]
+[connection signal="pressed" from="EndPracticePage/MenuButton" to="." method="_on_MenuButton_pressed"]

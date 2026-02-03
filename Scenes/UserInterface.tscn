@@ -1,0 +1,1462 @@
+[gd_scene load_steps=46 format=2]
+
+[ext_resource path="res://Scripts/UserInterface.gd" type="Script" id=1]
+[ext_resource path="res://Sprites/SettingBar.png" type="Texture" id=2]
+[ext_resource path="res://Sprites/Adding Button Pressed.png" type="Texture" id=3]
+[ext_resource path="res://Sprites/BackIcon.png" type="Texture" id=4]
+[ext_resource path="res://Sprites/Svg.svg" type="Texture" id=5]
+[ext_resource path="res://Sprites/Setting Button Pressed.png" type="Texture" id=6]
+[ext_resource path="res://Sprites/Circle@2x.png" type="Texture" id=7]
+[ext_resource path="res://Sprites/Setting Icon.png" type="Texture" id=8]
+[ext_resource path="res://Sprites/Setting Button.png" type="Texture" id=9]
+[ext_resource path="res://Sprites/BackButton Pressed.png" type="Texture" id=10]
+[ext_resource path="res://Sprites/Frame 6.png" type="Texture" id=11]
+[ext_resource path="res://Sprites/Frame 8.png" type="Texture" id=12]
+[ext_resource path="res://Sprites/Plus Icon.png" type="Texture" id=13]
+[ext_resource path="res://Sprites/Rectangle 2@2x.png" type="Texture" id=14]
+[ext_resource path="res://Sprites/Frame 7.png" type="Texture" id=15]
+[ext_resource path="res://Sprites/Adding Button.png" type="Texture" id=16]
+[ext_resource path="res://Sprites/svg2.svg" type="Texture" id=17]
+[ext_resource path="res://Sprites/Arrow.png" type="Texture" id=18]
+[ext_resource path="res://Sprites/BackButton.png" type="Texture" id=19]
+[ext_resource path="res://JosefinSans-Regular.ttf" type="DynamicFontData" id=20]
+[ext_resource path="res://Sprites/Line.png" type="Texture" id=21]
+[ext_resource path="res://Scripts/PracticePopup.gd" type="Script" id=22]
+[ext_resource path="res://Sprites/Rectangle 4.png" type="Texture" id=23]
+
+[sub_resource type="Animation" id=24]
+resource_name = "CloseMenu"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/path = NodePath("Overlay/ColorRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.5 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Color( 0, 0, 0, 0.196078 ), Color( 0, 0, 0, 0 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Settings/SettingsBar/Control:rect_position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0, 0.5 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Vector2( 0, 0 ), Vector2( -540, 0 ) ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("Settings/SettingMenu/Control2:rect_position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0, 0.5 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Vector2( 0, 0 ), Vector2( -540, 0 ) ]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath("Settings/Options/Control3:rect_position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/keys = {
+"times": PoolRealArray( 0, 0.5 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Vector2( 0, 0 ), Vector2( -540, 0 ) ]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath("Buttons/SettingsButtons/Control4:rect_position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/keys = {
+"times": PoolRealArray( 0, 0.5 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Vector2( 0, 0 ), Vector2( -540, 0 ) ]
+}
+
+[sub_resource type="Animation" id=14]
+resource_name = "NightModeButtonOFF"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/path = NodePath("Buttons/SettingsButtons/Control4/NightModeButton:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.3 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Color( 0, 0.482353, 1, 1 ), Color( 1, 0.298039, 0.298039, 1 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Buttons/SettingsButtons/Control4/NightModeOFF:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0.1, 0.5 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Color( 1, 1, 1, 0 ), Color( 1, 1, 1, 1 ) ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("Buttons/SettingsButtons/Control4/NightModeON:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0, 0.1 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Color( 1, 1, 1, 1 ), Color( 1, 1, 1, 0 ) ]
+}
+
+[sub_resource type="Animation" id=15]
+resource_name = "NightModeButtonON"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/path = NodePath("Buttons/SettingsButtons/Control4/NightModeButton:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.3 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Color( 1, 0.298039, 0.298039, 1 ), Color( 0, 0.482353, 1, 1 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Buttons/SettingsButtons/Control4/NightModeOFF:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0, 0.1 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Color( 1, 1, 1, 1 ), Color( 1, 1, 1, 0 ) ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("Buttons/SettingsButtons/Control4/NightModeON:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0.1, 0.5 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Color( 1, 1, 1, 0 ), Color( 1, 1, 1, 1 ) ]
+}
+
+[sub_resource type="Animation" id=2]
+resource_name = "OpenMenu"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/path = NodePath("Overlay/ColorRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.5 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Color( 0, 0, 0, 0 ), Color( 0, 0, 0, 0.196078 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Settings/SettingsBar/Control:rect_position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0, 0.5 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Vector2( -540, 0 ), Vector2( 0, 0 ) ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("Settings/SettingMenu/Control2:rect_position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0, 0.5 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Vector2( -540, 0 ), Vector2( 0, 0 ) ]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath("Settings/Options/Control3:rect_position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/keys = {
+"times": PoolRealArray( 0, 0.5 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Vector2( -540, 0 ), Vector2( 0, 0 ) ]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath("Buttons/SettingsButtons/Control4:rect_position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/keys = {
+"times": PoolRealArray( 0, 0.5 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Vector2( -540, 0 ), Vector2( 0, 0 ) ]
+}
+
+[sub_resource type="Animation" id=16]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath("Buttons/SettingsButtons/Control4/NightModeButton:rect_position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( -258.151, 1040.87 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Buttons/SettingsButtons/Control4:rect_position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( -540, 0 ) ]
+}
+
+[sub_resource type="Animation" id=25]
+resource_name = "TouchIndicator"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/path = NodePath("TouchEffectContainer/CanvasLayer/TouchEffect:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.5 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Vector2( 0.063, 0.063 ), Vector2( 0.125, 0.125 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("TouchEffectContainer/CanvasLayer/TouchEffect:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0, 0.5 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Color( 1, 1, 1, 1 ), Color( 1, 1, 1, 0 ) ]
+}
+
+[sub_resource type="Animation" id=22]
+resource_name = "TouchIndicatorButtonOFF"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/path = NodePath("Buttons/SettingsButtons/Control4/TouchIndicatorButton:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.3 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Color( 0, 0.482353, 1, 1 ), Color( 1, 0.298039, 0.298039, 1 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Buttons/SettingsButtons/Control4/TouchIndicatorOFF:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0.1, 0.5 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Color( 1, 1, 1, 0 ), Color( 1, 1, 1, 1 ) ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("Buttons/SettingsButtons/Control4/TouchIndicatorON:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0, 0.1 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Color( 1, 1, 1, 1 ), Color( 1, 1, 1, 0 ) ]
+}
+
+[sub_resource type="Animation" id=23]
+resource_name = "TouchIndicatorButtonON"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/path = NodePath("Buttons/SettingsButtons/Control4/TouchIndicatorButton:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.3 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Color( 1, 0.298039, 0.298039, 1 ), Color( 0, 0.482353, 1, 1 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Buttons/SettingsButtons/Control4/TouchIndicatorOFF:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0, 0.1 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Color( 1, 1, 1, 1 ), Color( 1, 1, 1, 0 ) ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("Buttons/SettingsButtons/Control4/TouchIndicatorON:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0.1, 0.5 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Color( 1, 1, 1, 0 ), Color( 1, 1, 1, 1 ) ]
+}
+
+[sub_resource type="DynamicFont" id=17]
+size = 35
+use_filter = true
+font_data = ExtResource( 20 )
+
+[sub_resource type="StyleBoxFlat" id=7]
+bg_color = Color( 0.2, 0.2, 0.2, 1 )
+shadow_color = Color( 0, 0, 0, 0.27451 )
+shadow_size = 1
+shadow_offset = Vector2( 0, 7 )
+
+[sub_resource type="DynamicFont" id=20]
+size = 90
+use_filter = true
+font_data = ExtResource( 20 )
+
+[sub_resource type="Gradient" id=3]
+colors = PoolColorArray( 0.45, 0.45, 0.45, 1, 1, 1, 1, 1 )
+
+[sub_resource type="GradientTexture2D" id=4]
+gradient = SubResource( 3 )
+
+[sub_resource type="StyleBoxFlat" id=8]
+bg_color = Color( 0.2, 0.2, 0.2, 1 )
+shadow_color = Color( 0, 0, 0, 0.27451 )
+shadow_size = 1
+shadow_offset = Vector2( 0, 7 )
+
+[sub_resource type="DynamicFont" id=21]
+size = 90
+use_filter = true
+font_data = ExtResource( 20 )
+
+[sub_resource type="StyleBoxFlat" id=9]
+bg_color = Color( 0.85098, 0.85098, 0.85098, 1 )
+border_color = Color( 1, 1, 1, 1 )
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+anti_aliasing = false
+
+[sub_resource type="DynamicFont" id=10]
+size = 60
+use_filter = true
+font_data = ExtResource( 20 )
+
+[sub_resource type="DynamicFont" id=11]
+size = 50
+use_filter = true
+font_data = ExtResource( 20 )
+
+[sub_resource type="StyleBoxFlat" id=12]
+bg_color = Color( 0.709804, 0.709804, 0.709804, 1 )
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id=13]
+bg_color = Color( 1, 1, 1, 1 )
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+anti_aliasing = false
+
+[sub_resource type="DynamicFont" id=26]
+size = 70
+use_filter = true
+font_data = ExtResource( 20 )
+
+[sub_resource type="DynamicFont" id=27]
+size = 50
+use_filter = true
+font_data = ExtResource( 20 )
+
+[node name="control" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource( 1 )
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+anims/CloseMenu = SubResource( 24 )
+anims/NightModeButtonOFF = SubResource( 14 )
+anims/NightModeButtonON = SubResource( 15 )
+anims/OpenMenu = SubResource( 2 )
+anims/RESET = SubResource( 16 )
+anims/TouchIndicator = SubResource( 25 )
+anims/TouchIndicatorButtonOFF = SubResource( 22 )
+anims/TouchIndicatorButtonON = SubResource( 23 )
+
+[node name="Tween" type="Tween" parent="."]
+
+[node name="Overlay" type="CanvasLayer" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="Overlay"]
+visible = false
+modulate = Color( 0, 0, 0, 0 )
+use_parent_material = true
+margin_right = 1080.0
+margin_bottom = 1920.0
+
+[node name="UserInterface" type="CanvasLayer" parent="."]
+layer = -2
+
+[node name="ColorRect" type="ColorRect" parent="UserInterface"]
+margin_top = 1.0
+margin_right = 1080.0
+margin_bottom = 1920.0
+color = Color( 0.929412, 0.905882, 0.964706, 1 )
+
+[node name="Buttons" type="Control" parent="."]
+margin_left = 4.0
+margin_top = 1.0
+margin_right = 36.0
+margin_bottom = 36.0
+
+[node name="SettingsButton" type="TextureButton" parent="Buttons"]
+modulate = Color( 0.588235, 0.529412, 0.788235, 1 )
+margin_left = 61.8306
+margin_top = 51.9772
+margin_right = 189.831
+margin_bottom = 179.977
+texture_normal = ExtResource( 9 )
+texture_pressed = ExtResource( 6 )
+expand = true
+
+[node name="AddGroupButton" type="TextureButton" parent="Buttons"]
+modulate = Color( 0.588235, 0.529412, 0.788235, 1 )
+margin_left = 441.129
+margin_top = 1655.0
+margin_right = 638.129
+margin_bottom = 1852.0
+texture_normal = ExtResource( 16 )
+texture_pressed = ExtResource( 3 )
+expand = true
+
+[node name="SettingIcon" type="TextureRect" parent="Buttons"]
+margin_left = 102.01
+margin_top = 82.5833
+margin_right = 166.01
+margin_bottom = 146.583
+mouse_filter = 2
+texture = ExtResource( 8 )
+expand = true
+
+[node name="PlusIcon" type="TextureRect" parent="Buttons"]
+margin_left = 448.563
+margin_top = 1660.76
+margin_right = 641.563
+margin_bottom = 1853.76
+mouse_filter = 2
+texture = ExtResource( 13 )
+expand = true
+
+[node name="SettingsButtons" type="CanvasLayer" parent="Buttons"]
+layer = 4
+
+[node name="Control4" type="Control" parent="Buttons/SettingsButtons"]
+margin_left = -540.0
+margin_bottom = 1920.0
+
+[node name="NightModeBG" type="TextureRect" parent="Buttons/SettingsButtons/Control4"]
+modulate = Color( 0.2, 0.2, 0.2, 1 )
+margin_left = 171.176
+margin_top = 1028.1
+margin_right = 371.176
+margin_bottom = 1103.1
+mouse_filter = 2
+texture = ExtResource( 5 )
+expand = true
+stretch_mode = 6
+
+[node name="NightModeOFF" type="Label" parent="Buttons/SettingsButtons/Control4"]
+margin_left = 272.536
+margin_top = 1048.77
+margin_right = 354.536
+margin_bottom = 1088.77
+custom_fonts/font = SubResource( 17 )
+text = "OFF"
+align = 1
+valign = 1
+
+[node name="NightModeON" type="Label" parent="Buttons/SettingsButtons/Control4"]
+modulate = Color( 1, 1, 1, 0 )
+margin_left = 185.536
+margin_top = 1048.77
+margin_right = 267.536
+margin_bottom = 1088.77
+custom_fonts/font = SubResource( 17 )
+text = "ON"
+align = 1
+valign = 1
+
+[node name="NMCheckButton" type="CheckButton" parent="Buttons/SettingsButtons/Control4"]
+modulate = Color( 1, 1, 1, 0 )
+margin_left = 170.658
+margin_top = 1027.95
+margin_right = 370.658
+margin_bottom = 1102.95
+
+[node name="NightModeButton" type="TextureRect" parent="Buttons/SettingsButtons/Control4"]
+modulate = Color( 1, 0.298039, 0.298039, 1 )
+margin_left = -258.151
+margin_top = 1040.87
+margin_right = -183.151
+margin_bottom = 1089.87
+mouse_filter = 2
+texture = ExtResource( 17 )
+expand = true
+
+[node name="TouchIndicatorBG" type="TextureRect" parent="Buttons/SettingsButtons/Control4"]
+modulate = Color( 0.2, 0.2, 0.2, 1 )
+margin_left = 171.176
+margin_top = 1299.1
+margin_right = 371.176
+margin_bottom = 1374.1
+texture = ExtResource( 5 )
+expand = true
+stretch_mode = 6
+
+[node name="TouchIndicatorOFF" type="Label" parent="Buttons/SettingsButtons/Control4"]
+margin_left = 272.536
+margin_top = 1319.77
+margin_right = 354.536
+margin_bottom = 1359.77
+custom_fonts/font = SubResource( 17 )
+text = "OFF"
+align = 1
+valign = 1
+
+[node name="TouchIndicatorON" type="Label" parent="Buttons/SettingsButtons/Control4"]
+modulate = Color( 1, 1, 1, 0 )
+margin_left = 185.536
+margin_top = 1319.77
+margin_right = 267.536
+margin_bottom = 1359.77
+custom_fonts/font = SubResource( 17 )
+text = "ON"
+align = 1
+valign = 1
+
+[node name="TICheckButton" type="CheckButton" parent="Buttons/SettingsButtons/Control4"]
+modulate = Color( 1, 1, 1, 0 )
+margin_left = 170.658
+margin_top = 1298.95
+margin_right = 370.658
+margin_bottom = 1373.95
+
+[node name="TouchIndicatorButton" type="TextureRect" parent="Buttons/SettingsButtons/Control4"]
+modulate = Color( 1, 0.298039, 0.298039, 1 )
+margin_left = 182.849
+margin_top = 1311.87
+margin_right = 257.849
+margin_bottom = 1360.87
+texture = ExtResource( 17 )
+expand = true
+
+[node name="BackButton" type="TextureButton" parent="Buttons/SettingsButtons/Control4"]
+modulate = Color( 0.588235, 0.529412, 0.788235, 1 )
+margin_left = 137.129
+margin_top = 1718.0
+margin_right = 459.129
+margin_bottom = 1838.0
+texture_normal = ExtResource( 19 )
+texture_pressed = ExtResource( 10 )
+expand = true
+
+[node name="Circle" type="TextureRect" parent="Buttons/SettingsButtons/Control4"]
+margin_left = 379.0
+margin_top = 1698.0
+margin_right = 539.0
+margin_bottom = 1858.0
+texture = ExtResource( 7 )
+expand = true
+
+[node name="BackIcon" type="TextureRect" parent="Buttons/SettingsButtons/Control4"]
+margin_left = 212.0
+margin_top = 1746.0
+margin_right = 312.0
+margin_bottom = 1806.82
+mouse_filter = 2
+texture = ExtResource( 4 )
+expand = true
+
+[node name="AppBar" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="Panel" type="Panel" parent="AppBar"]
+margin_right = 1080.0
+margin_bottom = 230.0
+custom_styles/panel = SubResource( 7 )
+
+[node name="TextureRect4" type="TextureRect" parent="AppBar"]
+modulate = Color( 0.588235, 0.529412, 0.788235, 1 )
+margin_left = 123.655
+margin_top = 52.605
+margin_right = 1033.66
+margin_bottom = 180.605
+texture = ExtResource( 12 )
+expand = true
+
+[node name="TextureRect3" type="TextureRect" parent="AppBar"]
+margin_left = 47.6555
+margin_top = 35.605
+margin_right = 207.655
+margin_bottom = 195.605
+texture = ExtResource( 14 )
+expand = true
+
+[node name="Label" type="Label" parent="AppBar"]
+margin_left = 252.151
+margin_top = 73.6701
+margin_right = 952.151
+margin_bottom = 169.67
+custom_fonts/font = SubResource( 20 )
+text = "Flashcards Time"
+align = 1
+valign = 1
+
+[node name="ChangeColorButton" type="Button" parent="."]
+margin_left = 750.739
+margin_top = 278.201
+margin_right = 781.739
+margin_bottom = 298.201
+rect_scale = Vector2( 5, 5 )
+
+[node name="ColorPicker" type="ColorPicker" parent="."]
+visible = false
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = 59.748
+margin_top = 18.772
+margin_right = 360.748
+margin_bottom = 480.772
+rect_scale = Vector2( 2, 2 )
+edit_alpha = false
+
+[node name="TextureRect4" type="TextureRect" parent="."]
+modulate = Color( 0.588235, 0.529412, 0.788235, 1 )
+margin_left = 1148.04
+margin_top = 2052.24
+margin_right = 2062.04
+margin_bottom = 2213.24
+texture = SubResource( 4 )
+expand = true
+
+[node name="Settings" type="Node2D" parent="."]
+
+[node name="SettingsBar" type="CanvasLayer" parent="Settings"]
+layer = 3
+
+[node name="Control" type="Control" parent="Settings/SettingsBar"]
+margin_left = -540.0
+margin_bottom = 1920.0
+
+[node name="Panel" type="Panel" parent="Settings/SettingsBar/Control"]
+margin_left = 1.0
+margin_right = 540.0
+margin_bottom = 230.0
+custom_styles/panel = SubResource( 8 )
+
+[node name="TextureRect2" type="TextureRect" parent="Settings/SettingsBar/Control"]
+modulate = Color( 0.588235, 0.529412, 0.788235, 1 )
+margin_left = 60.437
+margin_top = 56.605
+margin_right = 482.437
+margin_bottom = 176.605
+texture = ExtResource( 2 )
+expand = true
+
+[node name="Label" type="Label" parent="Settings/SettingsBar/Control"]
+margin_left = 109.0
+margin_top = 74.0
+margin_right = 436.0
+margin_bottom = 165.0
+custom_fonts/font = SubResource( 21 )
+text = "Settings"
+align = 1
+valign = 1
+
+[node name="SettingMenu" type="CanvasLayer" parent="Settings"]
+layer = 2
+
+[node name="Control2" type="Control" parent="Settings/SettingMenu"]
+margin_left = -540.0
+margin_bottom = 1920.0
+
+[node name="Menu" type="VBoxContainer" parent="Settings/SettingMenu/Control2"]
+margin_right = 540.0
+margin_bottom = 1920.0
+
+[node name="ColorRect" type="ColorRect" parent="Settings/SettingMenu/Control2/Menu"]
+margin_right = 540.0
+margin_bottom = 1920.0
+size_flags_vertical = 3
+color = Color( 0.929412, 0.905882, 0.964706, 1 )
+
+[node name="Options" type="CanvasLayer" parent="Settings"]
+layer = 3
+
+[node name="Control3" type="Control" parent="Settings/Options"]
+margin_left = -540.0
+margin_bottom = 1920.0
+
+[node name="Panel" type="Panel" parent="Settings/Options/Control3"]
+margin_left = 60.339
+margin_top = 451.71
+margin_right = 482.339
+margin_bottom = 601.71
+custom_styles/panel = SubResource( 9 )
+
+[node name="Panel2" type="Panel" parent="Settings/Options/Control3"]
+margin_left = 120.494
+margin_top = 722.22
+margin_right = 420.494
+margin_bottom = 872.22
+custom_styles/panel = SubResource( 9 )
+
+[node name="Panel4" type="Panel" parent="Settings/Options/Control3"]
+margin_left = 120.494
+margin_top = 992.22
+margin_right = 420.494
+margin_bottom = 1142.22
+custom_styles/panel = SubResource( 9 )
+
+[node name="Panel5" type="Panel" parent="Settings/Options/Control3"]
+margin_left = 121.494
+margin_top = 1262.22
+margin_right = 421.494
+margin_bottom = 1412.22
+custom_styles/panel = SubResource( 9 )
+
+[node name="English" type="Label" parent="Settings/Options/Control3"]
+modulate = Color( 0, 0, 0, 1 )
+margin_left = 30.692
+margin_top = 451.032
+margin_right = 452.692
+margin_bottom = 601.049
+custom_fonts/font = SubResource( 10 )
+text = "English"
+align = 1
+valign = 1
+
+[node name="Language" type="Label" parent="Settings/Options/Control3"]
+modulate = Color( 0, 0, 0, 1 )
+margin_left = 62.437
+margin_top = 362.059
+margin_right = 482.436
+margin_bottom = 452.059
+custom_fonts/font = SubResource( 11 )
+text = "Language"
+align = 1
+valign = 1
+
+[node name="Theme" type="Label" parent="Settings/Options/Control3"]
+modulate = Color( 0, 0, 0, 1 )
+margin_left = 61.437
+margin_top = 632.059
+margin_right = 481.436
+margin_bottom = 722.059
+custom_fonts/font = SubResource( 11 )
+text = "Theme"
+align = 1
+valign = 1
+
+[node name="NightMode" type="Label" parent="Settings/Options/Control3"]
+modulate = Color( 0, 0, 0, 1 )
+margin_left = 62.437
+margin_top = 903.059
+margin_right = 482.436
+margin_bottom = 993.06
+custom_fonts/font = SubResource( 11 )
+text = "Night Mode"
+align = 1
+valign = 1
+
+[node name="TouchIndicator" type="Label" parent="Settings/Options/Control3"]
+modulate = Color( 0, 0, 0, 1 )
+margin_left = 60.437
+margin_top = 1172.06
+margin_right = 480.436
+margin_bottom = 1262.06
+custom_fonts/font = SubResource( 11 )
+text = "Touch Indicator"
+align = 1
+valign = 1
+
+[node name="Favorites" type="Label" parent="Settings/Options/Control3"]
+modulate = Color( 0, 0, 0, 1 )
+margin_left = 61.437
+margin_top = 1443.06
+margin_right = 481.436
+margin_bottom = 1533.06
+custom_fonts/font = SubResource( 11 )
+text = "Favorites"
+align = 1
+valign = 1
+
+[node name="AboutUs" type="Label" parent="Settings/Options/Control3"]
+modulate = Color( 0, 0, 0, 1 )
+margin_left = 66.437
+margin_top = 1534.06
+margin_right = 486.436
+margin_bottom = 1624.06
+custom_fonts/font = SubResource( 11 )
+text = "About Us"
+align = 1
+valign = 1
+
+[node name="Line1" type="Panel" parent="Settings/Options/Control3"]
+margin_left = 61.381
+margin_top = 630.143
+margin_right = 484.381
+margin_bottom = 633.143
+custom_styles/panel = SubResource( 12 )
+
+[node name="Line2" type="Panel" parent="Settings/Options/Control3"]
+margin_left = 61.381
+margin_top = 899.143
+margin_right = 484.381
+margin_bottom = 902.143
+custom_styles/panel = SubResource( 12 )
+
+[node name="Line3" type="Panel" parent="Settings/Options/Control3"]
+margin_left = 61.381
+margin_top = 1168.14
+margin_right = 484.381
+margin_bottom = 1171.14
+custom_styles/panel = SubResource( 12 )
+
+[node name="Line4" type="Panel" parent="Settings/Options/Control3"]
+margin_left = 61.381
+margin_top = 1440.14
+margin_right = 484.381
+margin_bottom = 1443.14
+custom_styles/panel = SubResource( 12 )
+
+[node name="Line5" type="Panel" parent="Settings/Options/Control3"]
+margin_left = 61.381
+margin_top = 1530.14
+margin_right = 484.381
+margin_bottom = 1533.14
+custom_styles/panel = SubResource( 12 )
+
+[node name="ThemeColor" type="Panel" parent="Settings/Options/Control3"]
+modulate = Color( 0.588235, 0.529412, 0.788235, 1 )
+margin_left = 197.958
+margin_top = 750.828
+margin_right = 287.958
+margin_bottom = 840.828
+custom_styles/panel = SubResource( 13 )
+
+[node name="Arrow" type="TextureRect" parent="Settings/Options/Control3"]
+modulate = Color( 0, 0, 0, 1 )
+margin_left = 418.481
+margin_top = 507.297
+margin_right = 458.481
+margin_bottom = 547.297
+texture = ExtResource( 18 )
+stretch_mode = 4
+
+[node name="Arrow2" type="TextureRect" parent="Settings/Options/Control3"]
+modulate = Color( 0, 0, 0, 1 )
+margin_left = 357.481
+margin_top = 774.297
+margin_right = 397.481
+margin_bottom = 814.297
+texture = ExtResource( 18 )
+stretch_mode = 4
+
+[node name="Sprite" type="Sprite" parent="Settings/Options/Control3"]
+visible = false
+modulate = Color( 1, 1, 1, 0.337255 )
+show_behind_parent = true
+position = Vector2( 271, 1066 )
+texture = ExtResource( 11 )
+
+[node name="TextureRect2" type="TextureRect" parent="."]
+visible = false
+modulate = Color( 1, 1, 1, 0.254902 )
+margin_left = -539.0
+margin_top = 1.0
+margin_right = 1.0
+margin_bottom = 1622.0
+texture = ExtResource( 15 )
+expand = true
+
+[node name="TouchEffectContainer" type="Node2D" parent="."]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="TouchEffectContainer"]
+layer = 10
+
+[node name="TouchEffect" type="Sprite" parent="TouchEffectContainer/CanvasLayer"]
+position = Vector2( 1291.98, 499.401 )
+scale = Vector2( 0.063, 0.063 )
+texture = ExtResource( 7 )
+
+[node name="ResetButton" type="TextureButton" parent="."]
+modulate = Color( 0.262745, 0.34902, 0.960784, 1 )
+margin_left = 72.0
+margin_top = 1664.0
+margin_right = 222.0
+margin_bottom = 1814.0
+texture_normal = ExtResource( 16 )
+texture_pressed = ExtResource( 3 )
+expand = true
+
+[node name="PartOfSpeechButton" type="TextureButton" parent="."]
+modulate = Color( 0.498039, 0.811765, 0.490196, 1 )
+margin_left = 340.0
+margin_top = 256.0
+margin_right = 568.0
+margin_bottom = 370.0
+texture_normal = ExtResource( 16 )
+texture_pressed = ExtResource( 3 )
+expand = true
+
+[node name="PracticeButton" type="TextureButton" parent="."]
+modulate = Color( 0.992157, 0.909804, 0.341176, 1 )
+margin_left = 81.0
+margin_top = 265.0
+margin_right = 181.0
+margin_bottom = 365.0
+texture_normal = ExtResource( 16 )
+texture_pressed = ExtResource( 3 )
+expand = true
+
+[node name="ScrollContainer" type="ScrollContainer" parent="."]
+margin_top = 512.0
+margin_right = 1080.0
+margin_bottom = 1592.0
+size_flags_vertical = 3
+follow_focus = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer"]
+size_flags_vertical = 2
+
+[node name="PracticePopup" type="Control" parent="."]
+margin_top = 2304.0
+margin_right = 900.0
+margin_bottom = 3804.0
+script = ExtResource( 22 )
+
+[node name="TextureRect" type="TextureRect" parent="PracticePopup"]
+modulate = Color( 0.266667, 0.266667, 0.266667, 1 )
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource( 21 )
+expand = true
+
+[node name="AllButton" type="TextureButton" parent="PracticePopup"]
+modulate = Color( 1, 0.537255, 0.537255, 1 )
+margin_left = 37.0677
+margin_top = 12.0442
+margin_right = 137.068
+margin_bottom = 112.044
+texture_normal = ExtResource( 16 )
+texture_pressed = ExtResource( 3 )
+expand = true
+
+[node name="CheckedGroupsButton" type="TextureButton" parent="PracticePopup"]
+modulate = Color( 1, 0.537255, 0.537255, 1 )
+margin_left = 181.068
+margin_top = 12.0442
+margin_right = 281.068
+margin_bottom = 112.044
+texture_normal = ExtResource( 16 )
+texture_pressed = ExtResource( 3 )
+expand = true
+
+[node name="Learn" type="TextureButton" parent="PracticePopup"]
+modulate = Color( 0.772549, 0.992157, 0.890196, 1 )
+margin_top = 128.0
+margin_right = 900.0
+margin_bottom = 328.0
+texture_normal = ExtResource( 16 )
+texture_pressed = ExtResource( 3 )
+expand = true
+
+[node name="MultipleChoice" type="TextureButton" parent="PracticePopup"]
+modulate = Color( 0.772549, 0.992157, 0.890196, 1 )
+margin_top = 384.0
+margin_right = 900.0
+margin_bottom = 584.0
+texture_normal = ExtResource( 16 )
+texture_pressed = ExtResource( 3 )
+expand = true
+
+[node name="Matching" type="TextureButton" parent="PracticePopup"]
+modulate = Color( 0.772549, 0.992157, 0.890196, 1 )
+margin_top = 640.0
+margin_right = 900.0
+margin_bottom = 840.0
+texture_normal = ExtResource( 16 )
+texture_pressed = ExtResource( 3 )
+expand = true
+
+[node name="MissingLetters" type="TextureButton" parent="PracticePopup"]
+modulate = Color( 0.772549, 0.992157, 0.890196, 1 )
+margin_top = 896.0
+margin_right = 900.0
+margin_bottom = 1096.0
+texture_normal = ExtResource( 16 )
+texture_pressed = ExtResource( 3 )
+expand = true
+
+[node name="FlipCard" type="TextureButton" parent="PracticePopup"]
+modulate = Color( 0.772549, 0.992157, 0.890196, 1 )
+margin_top = 1152.0
+margin_right = 900.0
+margin_bottom = 1352.0
+texture_normal = ExtResource( 16 )
+texture_pressed = ExtResource( 3 )
+expand = true
+
+[node name="StartPractice" type="TextureButton" parent="PracticePopup"]
+margin_left = 600.706
+margin_top = 1386.46
+margin_right = 800.706
+margin_bottom = 1486.46
+texture_normal = ExtResource( 16 )
+texture_pressed = ExtResource( 3 )
+expand = true
+
+[node name="CancelPracticePopup" type="TextureButton" parent="PracticePopup"]
+margin_left = 91.5291
+margin_top = 1380.81
+margin_right = 291.529
+margin_bottom = 1480.81
+texture_normal = ExtResource( 16 )
+texture_pressed = ExtResource( 3 )
+expand = true
+
+[node name="PracticePopupTween" type="Tween" parent="PracticePopup"]
+
+[node name="DFSButton" type="TextureButton" parent="PracticePopup"]
+modulate = Color( 0.886275, 1, 0.329412, 1 )
+margin_left = 806.0
+margin_top = 16.0
+margin_right = 886.0
+margin_bottom = 96.0
+texture_normal = ExtResource( 16 )
+texture_pressed = ExtResource( 3 )
+expand = true
+
+[node name="RandomButton" type="TextureButton" parent="PracticePopup"]
+modulate = Color( 0.886275, 1, 0.329412, 1 )
+margin_left = 698.0
+margin_top = 16.0
+margin_right = 778.0
+margin_bottom = 96.0
+texture_normal = ExtResource( 16 )
+texture_pressed = ExtResource( 3 )
+expand = true
+
+[node name="MultipleChoiceTypesButton" type="TextureButton" parent="PracticePopup"]
+margin_left = 774.499
+margin_top = 451.229
+margin_right = 834.499
+margin_bottom = 511.229
+texture_normal = ExtResource( 16 )
+texture_pressed = ExtResource( 3 )
+expand = true
+
+[node name="MatchingOptionsButton" type="TextureButton" parent="PracticePopup"]
+margin_left = 783.0
+margin_top = 705.0
+margin_right = 843.0
+margin_bottom = 765.0
+texture_normal = ExtResource( 16 )
+texture_pressed = ExtResource( 3 )
+expand = true
+
+[node name="MissingLettersOptionsButton" type="TextureButton" parent="PracticePopup"]
+margin_left = 783.0
+margin_top = 961.0
+margin_right = 843.0
+margin_bottom = 1021.0
+texture_normal = ExtResource( 16 )
+texture_pressed = ExtResource( 3 )
+expand = true
+
+[node name="MultipleChoiceTypesPopup" type="Control" parent="."]
+margin_left = 1188.0
+margin_top = 2304.0
+margin_right = 2268.0
+margin_bottom = 2757.0
+
+[node name="TextureRect" type="TextureRect" parent="MultipleChoiceTypesPopup"]
+modulate = Color( 0.568627, 0.568627, 0.568627, 1 )
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource( 23 )
+expand = true
+
+[node name="WordToMeaning" type="TextureButton" parent="MultipleChoiceTypesPopup"]
+margin_left = 362.0
+margin_top = 36.0
+margin_right = 809.0
+margin_bottom = 155.0
+texture_normal = ExtResource( 16 )
+texture_pressed = ExtResource( 3 )
+expand = true
+
+[node name="MeaningToWord" type="TextureButton" parent="MultipleChoiceTypesPopup"]
+margin_left = 362.0
+margin_top = 164.0
+margin_right = 809.0
+margin_bottom = 283.0
+texture_normal = ExtResource( 16 )
+texture_pressed = ExtResource( 3 )
+expand = true
+
+[node name="WordToPartOfSpeech" type="TextureButton" parent="MultipleChoiceTypesPopup"]
+margin_left = 362.0
+margin_top = 292.0
+margin_right = 809.0
+margin_bottom = 411.0
+texture_normal = ExtResource( 16 )
+texture_pressed = ExtResource( 3 )
+expand = true
+
+[node name="AllTypes" type="TextureButton" parent="MultipleChoiceTypesPopup"]
+margin_left = 910.215
+margin_top = 176.035
+margin_right = 1010.22
+margin_bottom = 276.035
+texture_normal = ExtResource( 16 )
+texture_pressed = ExtResource( 3 )
+expand = true
+
+[node name="Cancel" type="TextureButton" parent="MultipleChoiceTypesPopup"]
+margin_left = 11.3137
+margin_top = 328.098
+margin_right = 164.314
+margin_bottom = 427.098
+texture_normal = ExtResource( 16 )
+texture_pressed = ExtResource( 3 )
+expand = true
+
+[node name="MatchingOptions" type="Control" parent="."]
+margin_left = 1188.0
+margin_top = 2944.0
+margin_right = 2268.0
+margin_bottom = 3144.0
+
+[node name="TextureRect" type="TextureRect" parent="MatchingOptions"]
+modulate = Color( 0.133333, 0.133333, 0.133333, 1 )
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource( 21 )
+expand = true
+
+[node name="CancelMatchingPopup" type="TextureButton" parent="MatchingOptions"]
+anchor_top = 0.5
+anchor_bottom = 0.5
+margin_left = 75.0
+margin_top = -40.0
+margin_right = 155.0
+margin_bottom = 40.0
+texture_normal = ExtResource( 16 )
+texture_pressed = ExtResource( 3 )
+expand = true
+
+[node name="AllMatchedCards" type="TextureButton" parent="MatchingOptions"]
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+margin_left = -236.0
+margin_top = -40.0
+margin_right = -72.0
+margin_bottom = 40.0
+texture_normal = ExtResource( 16 )
+texture_pressed = ExtResource( 3 )
+expand = true
+
+[node name="CardsCountInput" type="LineEdit" parent="MatchingOptions"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -137.0
+margin_top = -55.5
+margin_right = 137.0
+margin_bottom = 55.5
+custom_fonts/font = SubResource( 26 )
+text = "0"
+align = 1
+
+[node name="MissingLettersOptions" type="Control" parent="."]
+margin_left = 1188.0
+margin_top = 3311.0
+margin_right = 2268.0
+margin_bottom = 3769.0
+
+[node name="TextureRect" type="TextureRect" parent="MissingLettersOptions"]
+modulate = Color( 0.117647, 0.117647, 0.117647, 1 )
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource( 21 )
+expand = true
+
+[node name="CancelMissingLettersOptions" type="TextureButton" parent="MissingLettersOptions"]
+margin_left = 36.0
+margin_top = 337.5
+margin_right = 155.0
+margin_bottom = 420.5
+texture_normal = ExtResource( 16 )
+texture_pressed = ExtResource( 3 )
+expand = true
+
+[node name="NormalModeButton" type="TextureButton" parent="MissingLettersOptions"]
+modulate = Color( 0.572549, 0.701961, 0.827451, 1 )
+margin_left = 941.0
+margin_top = 332.0
+margin_right = 1011.0
+margin_bottom = 402.0
+texture_normal = ExtResource( 16 )
+texture_pressed = ExtResource( 3 )
+expand = true
+
+[node name="HideAllLettersCheckBox" type="CheckBox" parent="MissingLettersOptions"]
+margin_left = 280.697
+margin_top = 43.7563
+margin_right = 304.697
+margin_bottom = 67.7563
+rect_scale = Vector2( 4, 4 )
+align = 1
+icon_align = 1
+expand_icon = true
+
+[node name="Label1" type="Label" parent="MissingLettersOptions"]
+margin_left = 408.0
+margin_top = 59.0
+margin_right = 980.0
+margin_bottom = 127.0
+custom_fonts/font = SubResource( 27 )
+text = "Hide all letters."
+valign = 1
+autowrap = true
+
+[node name="ShowFirstLetterCheckBox" type="CheckBox" parent="MissingLettersOptions"]
+margin_left = 280.697
+margin_top = 171.756
+margin_right = 304.697
+margin_bottom = 195.756
+rect_scale = Vector2( 4, 4 )
+align = 1
+icon_align = 1
+expand_icon = true
+
+[node name="Label2" type="Label" parent="MissingLettersOptions"]
+margin_left = 408.0
+margin_top = 187.0
+margin_right = 980.0
+margin_bottom = 255.0
+custom_fonts/font = SubResource( 27 )
+text = "Show first letter."
+valign = 1
+autowrap = true
+
+[node name="ControlPages" type="Control" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="PropertiesButton" type="TextureButton" parent="."]
+modulate = Color( 0.690196, 0.74902, 0.603922, 1 )
+margin_left = 1176.03
+margin_top = 23.1634
+margin_right = 1241.02
+margin_bottom = 152.163
+texture_normal = ExtResource( 16 )
+texture_pressed = ExtResource( 3 )
+expand = true
+
+[node name="SelectionBar" type="Control" parent="."]
+margin_top = -320.0
+margin_right = 1080.0
+margin_bottom = -156.0
+
+[node name="TextureRect" type="TextureRect" parent="SelectionBar"]
+modulate = Color( 0, 0, 0, 1 )
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource( 21 )
+expand = true
+
+[node name="DeleteButton" type="TextureButton" parent="SelectionBar"]
+margin_left = 44.0
+margin_top = 43.3816
+margin_right = 182.0
+margin_bottom = 113.382
+texture_normal = ExtResource( 16 )
+texture_pressed = ExtResource( 3 )
+expand = true
+
+[node name="MoveToButton" type="TextureButton" parent="SelectionBar"]
+modulate = Color( 0.956863, 0.662745, 0.560784, 1 )
+margin_left = 332.0
+margin_top = 43.0
+margin_right = 434.0
+margin_bottom = 113.0
+texture_normal = ExtResource( 16 )
+texture_pressed = ExtResource( 3 )
+expand = true
+
+[node name="CopyToButton" type="TextureButton" parent="SelectionBar"]
+modulate = Color( 0.560784, 0.694118, 0.956863, 1 )
+margin_left = 476.0
+margin_top = 43.0
+margin_right = 578.0
+margin_bottom = 113.0
+texture_normal = ExtResource( 16 )
+texture_pressed = ExtResource( 3 )
+expand = true
+
+[node name="PropertiesPopup" type="Control" parent="."]
+margin_left = 1154.0
+margin_top = -384.0
+margin_right = 1440.0
+margin_bottom = -2.0
+
+[node name="TextureRect" type="TextureRect" parent="PropertiesPopup"]
+modulate = Color( 0.164706, 0.223529, 0.290196, 1 )
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource( 21 )
+expand = true
+
+[node name="MergeGroupsButton" type="TextureButton" parent="PropertiesPopup"]
+margin_left = 13.0
+margin_top = 64.0
+margin_right = 274.0
+margin_bottom = 140.0
+texture_normal = ExtResource( 16 )
+texture_pressed = ExtResource( 3 )
+expand = true
+
+[node name="MoveCardsButton" type="TextureButton" parent="PropertiesPopup"]
+margin_left = 13.0
+margin_top = 192.0
+margin_right = 274.0
+margin_bottom = 268.0
+texture_normal = ExtResource( 16 )
+texture_pressed = ExtResource( 3 )
+expand = true
+
+[node name="MoveHereButton" type="TextureButton" parent="."]
+visible = false
+modulate = Color( 0.968627, 0.466667, 0.921569, 1 )
+margin_left = 817.152
+margin_top = 1544.51
+margin_right = 956.152
+margin_bottom = 1692.51
+texture_normal = ExtResource( 16 )
+texture_pressed = ExtResource( 3 )
+expand = true
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_AnimationPlayer_animation_finished"]
+[connection signal="gui_input" from="Overlay/ColorRect" to="." method="_on_ColorRect2_gui_input"]
+[connection signal="pressed" from="Buttons/SettingsButton" to="." method="_on_TextureButton_pressed"]
+[connection signal="pressed" from="Buttons/AddGroupButton" to="." method="_on_AddGroupButton_pressed"]
+[connection signal="toggled" from="Buttons/SettingsButtons/Control4/NMCheckButton" to="." method="_on_NMCheckButton_toggled"]
+[connection signal="toggled" from="Buttons/SettingsButtons/Control4/TICheckButton" to="." method="_on_TICheckButton_toggled"]
+[connection signal="pressed" from="Buttons/SettingsButtons/Control4/BackButton" to="." method="_on_BackButton_pressed"]
+[connection signal="pressed" from="ChangeColorButton" to="." method="_on_ChangeColorButton_pressed"]
+[connection signal="color_changed" from="ColorPicker" to="." method="_on_ColorPicker_color_changed"]
+[connection signal="pressed" from="ResetButton" to="." method="_on_ResetButton_pressed"]
+[connection signal="pressed" from="PartOfSpeechButton" to="." method="_on_PartOfSpeechButton_pressed"]
+[connection signal="pressed" from="PracticeButton" to="." method="_on_PracticeButton_pressed"]
+[connection signal="pressed" from="PracticePopup/CancelPracticePopup" to="PracticePopup" method="_on_CancelPracticePopup_pressed"]
+[connection signal="pressed" from="PracticePopup/MultipleChoiceTypesButton" to="PracticePopup" method="_on_MultipleChoiceTypesButton_pressed"]
+[connection signal="pressed" from="PracticePopup/MatchingOptionsButton" to="PracticePopup" method="_on_MatchingOptionsButton_pressed"]
+[connection signal="pressed" from="PracticePopup/MissingLettersOptionsButton" to="PracticePopup" method="_on_MissingLettersOptionsButton_pressed"]
+[connection signal="pressed" from="MultipleChoiceTypesPopup/Cancel" to="PracticePopup" method="_on_Cancel_pressed"]
+[connection signal="pressed" from="MatchingOptions/CancelMatchingPopup" to="PracticePopup" method="_on_CancelMatchingPopup_pressed"]
+[connection signal="pressed" from="MatchingOptions/AllMatchedCards" to="PracticePopup" method="_on_AllMatchedCards_pressed"]
+[connection signal="text_changed" from="MatchingOptions/CardsCountInput" to="PracticePopup" method="_on_CardsCount_text_changed"]
+[connection signal="pressed" from="MissingLettersOptions/CancelMissingLettersOptions" to="PracticePopup" method="_on_CancelMissingLettersOptions_pressed"]
+[connection signal="pressed" from="MissingLettersOptions/NormalModeButton" to="PracticePopup" method="_on_NormalModeButton_pressed"]
+[connection signal="toggled" from="MissingLettersOptions/HideAllLettersCheckBox" to="PracticePopup" method="_on_HideAllLettersCheckBox_toggled"]
+[connection signal="toggled" from="MissingLettersOptions/ShowFirstLetterCheckBox" to="PracticePopup" method="_on_ShowFirstLetterCheckBox_toggled"]
+[connection signal="pressed" from="PropertiesButton" to="." method="_on_PropertiesButton_pressed"]
+[connection signal="pressed" from="SelectionBar/DeleteButton" to="." method="_on_DeleteButton_pressed"]
+[connection signal="pressed" from="SelectionBar/MoveToButton" to="." method="_on_MoveToButton_pressed"]
+[connection signal="pressed" from="MoveHereButton" to="." method="_on_MoveHereButton_pressed"]

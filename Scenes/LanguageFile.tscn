@@ -1,0 +1,66 @@
+[gd_scene load_steps=6 format=2]
+
+[ext_resource path="res://Sprites/Adding Button Pressed.png" type="Texture" id=1]
+[ext_resource path="res://Sprites/Adding Button.png" type="Texture" id=2]
+[ext_resource path="res://JosefinSans-Regular.ttf" type="DynamicFontData" id=3]
+[ext_resource path="res://Scripts/LanguageFile.gd" type="Script" id=4]
+
+[sub_resource type="DynamicFont" id=1]
+size = 50
+use_filter = true
+font_data = ExtResource( 3 )
+
+[node name="LanguageFile" type="Control"]
+margin_right = 800.0
+margin_bottom = 150.0
+rect_min_size = Vector2( 800, 150 )
+script = ExtResource( 4 )
+
+[node name="TextureButton" type="TextureButton" parent="."]
+modulate = Color( 0.494118, 0.247059, 0.247059, 1 )
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture_normal = ExtResource( 2 )
+texture_pressed = ExtResource( 1 )
+expand = true
+
+[node name="LanguageName" type="Label" parent="."]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -161.0
+margin_top = -53.5
+margin_right = 161.0
+margin_bottom = 53.5
+custom_fonts/font = SubResource( 1 )
+align = 1
+valign = 1
+autowrap = true
+
+[node name="EditLanguageFile" type="TextureButton" parent="."]
+anchor_left = 0.93
+anchor_top = 0.5
+anchor_right = 0.93
+anchor_bottom = 0.5
+margin_left = -19.9971
+margin_top = -20.0
+margin_right = 19.9999
+margin_bottom = 20.0
+texture_normal = ExtResource( 2 )
+texture_pressed = ExtResource( 1 )
+expand = true
+
+[node name="DeleteLanguageFile" type="TextureButton" parent="."]
+modulate = Color( 0.235294, 0.317647, 0.890196, 1 )
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+margin_left = -148.0
+margin_top = -20.0
+margin_right = -108.0
+margin_bottom = 20.0
+texture_normal = ExtResource( 2 )
+texture_pressed = ExtResource( 1 )
+expand = true

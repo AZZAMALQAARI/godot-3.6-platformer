@@ -1,0 +1,123 @@
+[gd_scene load_steps=10 format=2]
+
+[ext_resource path="res://Sprites/Adding Button Pressed.png" type="Texture" id=1]
+[ext_resource path="res://Sprites/Adding Button.png" type="Texture" id=2]
+[ext_resource path="res://JosefinSans-Regular.ttf" type="DynamicFontData" id=3]
+[ext_resource path="res://Scripts/FlashcardButton.gd" type="Script" id=4]
+[ext_resource path="res://cropped_image.png" type="Texture" id=5]
+
+[sub_resource type="DynamicFont" id=1]
+size = 100
+use_filter = true
+font_data = ExtResource( 3 )
+
+[sub_resource type="DynamicFont" id=2]
+size = 70
+use_filter = true
+font_data = ExtResource( 3 )
+
+[sub_resource type="Shader" id=3]
+code = "shader_type canvas_item;
+
+void fragment() {
+	vec2 uv = UV - vec2(0.5);
+	float radius = 0.5;
+	if (length(uv) > radius) {
+		discard;
+	}
+	COLOR = texture(TEXTURE, UV);
+}
+
+
+
+"
+
+[sub_resource type="ShaderMaterial" id=4]
+shader = SubResource( 3 )
+
+[node name="Control" type="Control"]
+margin_right = 1080.0
+margin_bottom = 300.0
+rect_min_size = Vector2( 1080, 300 )
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource( 4 )
+
+[node name="FlashcardButton" type="TextureButton" parent="." groups=["flashcard_buttons"]]
+modulate = Color( 0.67451, 0.890196, 0.341176, 1 )
+margin_right = 1080.0
+margin_bottom = 300.0
+rect_min_size = Vector2( 1080, 300 )
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture_normal = ExtResource( 2 )
+texture_pressed = ExtResource( 1 )
+expand = true
+
+[node name="FlashcardName" type="Label" parent="."]
+margin_right = 1080.0
+margin_bottom = 100.0
+custom_fonts/font = SubResource( 1 )
+align = 1
+valign = 1
+autowrap = true
+
+[node name="FlashcardNameMeaning" type="Label" parent="."]
+margin_top = 128.0
+margin_right = 1080.0
+margin_bottom = 228.0
+custom_fonts/font = SubResource( 2 )
+align = 1
+valign = 1
+autowrap = true
+
+[node name="EditFlashcard" type="TextureButton" parent="."]
+modulate = Color( 0.952941, 0.333333, 0.333333, 1 )
+margin_left = 900.0
+margin_top = 64.0
+margin_right = 1060.0
+margin_bottom = 224.0
+texture_normal = ExtResource( 2 )
+texture_pressed = ExtResource( 1 )
+expand = true
+
+[node name="ImageDisplay" type="TextureRect" parent="."]
+margin_left = 84.8528
+margin_top = 62.2254
+margin_right = 244.853
+margin_bottom = 222.225
+
+[node name="FlashcardImage" type="TextureRect" parent="."]
+material = SubResource( 4 )
+margin_left = 83.0623
+margin_top = 44.8986
+margin_right = 283.062
+margin_bottom = 244.899
+texture = ExtResource( 5 )
+stretch_mode = 6
+
+[node name="DragButton" type="TextureButton" parent="."]
+margin_left = 833.989
+margin_top = 123.471
+margin_right = 873.989
+margin_bottom = 163.471
+mouse_filter = 1
+texture_normal = ExtResource( 2 )
+texture_pressed = ExtResource( 1 )
+expand = true
+
+[node name="DeleteButton" type="TextureButton" parent="."]
+modulate = Color( 0.780392, 0.317647, 0.317647, 1 )
+margin_left = 800.98
+margin_top = 23.5717
+margin_right = 840.98
+margin_bottom = 63.5717
+texture_normal = ExtResource( 2 )
+texture_pressed = ExtResource( 1 )
+expand = true
+
+[node name="LongPressTimer" type="Timer" parent="."]
+wait_time = 0.7
+one_shot = true
+
+[connection signal="pressed" from="EditFlashcard" to="." method="_on_EditFlashcard_pressed"]

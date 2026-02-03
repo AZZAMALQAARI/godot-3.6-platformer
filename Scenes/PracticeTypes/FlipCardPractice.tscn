@@ -1,0 +1,183 @@
+[gd_scene load_steps=9 format=2]
+
+[ext_resource path="res://Sprites/Adding Button.png" type="Texture" id=1]
+[ext_resource path="res://Sprites/Adding Button Pressed.png" type="Texture" id=2]
+[ext_resource path="res://Scripts/PracticeTypes/FlipCardPractice.gd" type="Script" id=3]
+[ext_resource path="res://Sprites/Line.png" type="Texture" id=4]
+[ext_resource path="res://JosefinSans-Regular.ttf" type="DynamicFontData" id=5]
+
+[sub_resource type="DynamicFont" id=2]
+size = 70
+font_data = ExtResource( 5 )
+
+[sub_resource type="DynamicFont" id=1]
+size = 60
+use_filter = true
+font_data = ExtResource( 5 )
+
+[sub_resource type="DynamicFont" id=3]
+size = 80
+use_filter = true
+font_data = ExtResource( 5 )
+
+[node name="FlipCardPractice" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource( 3 )
+
+[node name="ColorRect" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color( 0.0745098, 0.0627451, 0.0980392, 1 )
+
+[node name="ExitButton" type="TextureButton" parent="."]
+modulate = Color( 0.788235, 0.952941, 1, 1 )
+margin_left = 24.0
+margin_top = 24.0
+margin_right = 94.0
+margin_bottom = 94.0
+texture_normal = ExtResource( 1 )
+texture_pressed = ExtResource( 2 )
+expand = true
+
+[node name="NextButton" type="TextureButton" parent="."]
+modulate = Color( 0.309804, 0.788235, 0.509804, 1 )
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = -400.0
+margin_top = -200.0
+texture_normal = ExtResource( 1 )
+texture_pressed = ExtResource( 2 )
+expand = true
+
+[node name="PreviousButton" type="TextureButton" parent="."]
+modulate = Color( 0.309804, 0.788235, 0.509804, 1 )
+anchor_top = 1.0
+anchor_bottom = 1.0
+margin_top = -200.0
+margin_right = 400.0
+texture_normal = ExtResource( 1 )
+texture_pressed = ExtResource( 2 )
+expand = true
+
+[node name="CardsLeftLabel" type="Label" parent="."]
+margin_right = 1080.0
+margin_bottom = 100.0
+custom_fonts/font = SubResource( 2 )
+align = 1
+valign = 1
+
+[node name="Tween" type="Tween" parent="."]
+
+[node name="CurrentFlashcard" type="Control" parent="."]
+margin_left = 45.0
+margin_top = 640.0
+margin_right = 1035.0
+margin_bottom = 1240.0
+
+[node name="CardButton" type="TextureButton" parent="CurrentFlashcard"]
+modulate = Color( 0.364706, 0.364706, 0.364706, 1 )
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture_normal = ExtResource( 4 )
+expand = true
+
+[node name="Label1" type="Label" parent="CurrentFlashcard"]
+margin_left = 72.0
+margin_top = 64.0
+margin_right = 918.0
+margin_bottom = 234.0
+custom_fonts/font = SubResource( 1 )
+align = 1
+valign = 1
+autowrap = true
+
+[node name="Label2" type="Label" parent="CurrentFlashcard"]
+margin_left = 72.0
+margin_top = 320.0
+margin_right = 918.0
+margin_bottom = 490.0
+custom_fonts/font = SubResource( 1 )
+align = 1
+valign = 1
+autowrap = true
+
+[node name="NextFlashcard" type="Control" parent="."]
+margin_left = 1125.0
+margin_top = 640.0
+margin_right = 2115.0
+margin_bottom = 1240.0
+
+[node name="CardButton" type="TextureButton" parent="NextFlashcard"]
+modulate = Color( 0.364706, 0.364706, 0.364706, 1 )
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture_normal = ExtResource( 4 )
+expand = true
+
+[node name="Label1" type="Label" parent="NextFlashcard"]
+margin_left = 72.0
+margin_top = 64.0
+margin_right = 918.0
+margin_bottom = 234.0
+custom_fonts/font = SubResource( 1 )
+align = 1
+valign = 1
+autowrap = true
+
+[node name="Label2" type="Label" parent="NextFlashcard"]
+margin_left = 72.0
+margin_top = 320.0
+margin_right = 918.0
+margin_bottom = 490.0
+custom_fonts/font = SubResource( 1 )
+align = 1
+valign = 1
+autowrap = true
+
+[node name="EndPracticePage" type="Control" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = -1332.0
+margin_right = -1332.0
+
+[node name="ColorRect" type="ColorRect" parent="EndPracticePage"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color( 0.109804, 0.109804, 0.109804, 1 )
+
+[node name="Label" type="Label" parent="EndPracticePage"]
+margin_top = 236.0
+margin_right = 1080.0
+margin_bottom = 636.0
+custom_fonts/font = SubResource( 3 )
+align = 1
+valign = 1
+autowrap = true
+
+[node name="MenuButton" type="TextureButton" parent="EndPracticePage"]
+margin_left = 212.668
+margin_top = 1325.66
+margin_right = 412.668
+margin_bottom = 1525.66
+texture_normal = ExtResource( 1 )
+texture_pressed = ExtResource( 2 )
+expand = true
+
+[node name="RepracticeButton" type="TextureButton" parent="EndPracticePage"]
+margin_left = 644.668
+margin_top = 1325.66
+margin_right = 844.668
+margin_bottom = 1525.66
+texture_normal = ExtResource( 1 )
+texture_pressed = ExtResource( 2 )
+expand = true
+
+[connection signal="pressed" from="ExitButton" to="." method="_on_ExitButton_pressed"]
+[connection signal="pressed" from="NextButton" to="." method="_on_NextButton_pressed"]
+[connection signal="pressed" from="PreviousButton" to="." method="_on_PreviousButton_pressed"]
+[connection signal="pressed" from="CurrentFlashcard/CardButton" to="." method="_on_CardButton_pressed"]
+[connection signal="pressed" from="EndPracticePage/MenuButton" to="." method="_on_MenuButton_pressed"]
+[connection signal="pressed" from="EndPracticePage/RepracticeButton" to="." method="_on_RepracticeButton_pressed"]

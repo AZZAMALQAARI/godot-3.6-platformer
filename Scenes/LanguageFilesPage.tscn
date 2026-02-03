@@ -1,0 +1,305 @@
+[gd_scene load_steps=9 format=2]
+
+[ext_resource path="res://Scripts/LanguageFilesPage.gd" type="Script" id=1]
+[ext_resource path="res://Sprites/Adding Button Pressed.png" type="Texture" id=2]
+[ext_resource path="res://Sprites/Rectangle 4.png" type="Texture" id=3]
+[ext_resource path="res://Sprites/Adding Button.png" type="Texture" id=4]
+[ext_resource path="res://JosefinSans-Regular.ttf" type="DynamicFontData" id=5]
+[ext_resource path="res://Sprites/Line.png" type="Texture" id=6]
+
+[sub_resource type="DynamicFont" id=1]
+size = 50
+use_filter = true
+font_data = ExtResource( 5 )
+
+[sub_resource type="DynamicFont" id=2]
+size = 50
+use_filter = true
+font_data = ExtResource( 5 )
+
+[node name="Control" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource( 1 )
+
+[node name="ColorRect" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color( 0.427451, 0.427451, 0.427451, 1 )
+
+[node name="AddPartOfSpeechButton" type="TextureButton" parent="."]
+modulate = Color( 0.478431, 0.890196, 0.466667, 1 )
+margin_left = 873.025
+margin_top = 1400.78
+margin_right = 1005.02
+margin_bottom = 1532.78
+texture_normal = ExtResource( 4 )
+texture_pressed = ExtResource( 2 )
+expand = true
+
+[node name="BackButton" type="TextureButton" parent="."]
+modulate = Color( 0.890196, 0.87451, 0.466667, 1 )
+margin_left = 864.852
+margin_top = 1604.91
+margin_right = 996.852
+margin_bottom = 1736.91
+texture_normal = ExtResource( 4 )
+texture_pressed = ExtResource( 2 )
+expand = true
+
+[node name="ScrollContainer" type="ScrollContainer" parent="."]
+margin_top = 192.0
+margin_right = 1080.0
+margin_bottom = 1272.0
+size_flags_vertical = 3
+follow_focus = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer"]
+size_flags_vertical = 2
+
+[node name="PartOfSpeechPopup" type="TextureRect" parent="."]
+margin_left = -1247.0
+margin_top = 246.0
+margin_right = -167.0
+margin_bottom = 1026.0
+texture = ExtResource( 3 )
+expand = true
+
+[node name="LineEdit" type="LineEdit" parent="PartOfSpeechPopup"]
+margin_top = 221.0
+margin_right = 1080.0
+margin_bottom = 391.0
+custom_fonts/font = SubResource( 1 )
+align = 1
+
+[node name="Cancel" type="TextureButton" parent="PartOfSpeechPopup"]
+margin_left = 178.381
+margin_top = 603.031
+margin_right = 308.381
+margin_bottom = 733.031
+texture_normal = ExtResource( 4 )
+texture_pressed = ExtResource( 2 )
+expand = true
+
+[node name="Color" type="TextureButton" parent="PartOfSpeechPopup"]
+modulate = Color( 0.403922, 0.929412, 0.933333, 1 )
+margin_left = 408.811
+margin_top = 440.665
+margin_right = 644.811
+margin_bottom = 528.665
+texture_normal = ExtResource( 4 )
+texture_pressed = ExtResource( 2 )
+expand = true
+
+[node name="Add" type="TextureButton" parent="PartOfSpeechPopup"]
+margin_left = 754.381
+margin_top = 603.031
+margin_right = 884.381
+margin_bottom = 733.031
+texture_normal = ExtResource( 4 )
+texture_pressed = ExtResource( 2 )
+expand = true
+
+[node name="Tween" type="Tween" parent="PartOfSpeechPopup"]
+
+[node name="TextureRect" type="TextureRect" parent="PartOfSpeechPopup"]
+margin_left = 247.49
+margin_top = 32.1122
+margin_right = 797.49
+margin_bottom = 192.112
+texture = ExtResource( 6 )
+expand = true
+
+[node name="Label" type="Label" parent="PartOfSpeechPopup"]
+margin_left = 247.49
+margin_top = 32.112
+margin_right = 797.49
+margin_bottom = 192.112
+custom_fonts/font = SubResource( 2 )
+align = 1
+valign = 1
+
+[node name="PalettePopup" type="Control" parent="."]
+visible = false
+margin_left = -1247.0
+margin_top = 1307.0
+margin_right = -167.0
+margin_bottom = 2051.0
+
+[node name="BG" type="TextureRect" parent="PalettePopup"]
+modulate = Color( 0.219608, 0.207843, 0.278431, 1 )
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource( 6 )
+expand = true
+
+[node name="Colors" type="Control" parent="PalettePopup"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="#FFFACD" type="TextureButton" parent="PalettePopup/Colors"]
+modulate = Color( 1, 0.980392, 0.803922, 1 )
+margin_left = 73.4961
+margin_top = 34.2141
+margin_right = 233.496
+margin_bottom = 194.214
+texture_normal = ExtResource( 6 )
+expand = true
+
+[node name="#FFDAB9" type="TextureButton" parent="PalettePopup/Colors"]
+modulate = Color( 1, 0.854902, 0.72549, 1 )
+margin_left = 268.381
+margin_top = 34.2141
+margin_right = 428.381
+margin_bottom = 194.214
+texture_normal = ExtResource( 6 )
+expand = true
+
+[node name="#A7C7E7" type="TextureButton" parent="PalettePopup/Colors"]
+modulate = Color( 0.654902, 0.780392, 0.905882, 1 )
+margin_left = 460.034
+margin_top = 34.2141
+margin_right = 620.034
+margin_bottom = 194.214
+texture_normal = ExtResource( 6 )
+expand = true
+
+[node name="#98FB98" type="TextureButton" parent="PalettePopup/Colors"]
+modulate = Color( 0.596078, 0.984314, 0.596078, 1 )
+margin_left = 649.034
+margin_top = 34.2141
+margin_right = 809.034
+margin_bottom = 194.214
+texture_normal = ExtResource( 6 )
+expand = true
+
+[node name="#D8BFD8" type="TextureButton" parent="PalettePopup/Colors"]
+modulate = Color( 0.847059, 0.74902, 0.847059, 1 )
+margin_left = 839.034
+margin_top = 34.2141
+margin_right = 999.034
+margin_bottom = 194.214
+texture_normal = ExtResource( 6 )
+expand = true
+
+[node name="#B0E0E6" type="TextureButton" parent="PalettePopup/Colors"]
+modulate = Color( 0.690196, 0.878431, 0.901961, 1 )
+margin_left = 73.4961
+margin_top = 226.214
+margin_right = 233.496
+margin_bottom = 386.214
+texture_normal = ExtResource( 6 )
+expand = true
+
+[node name="#F08080" type="TextureButton" parent="PalettePopup/Colors"]
+modulate = Color( 0.941176, 0.501961, 0.501961, 1 )
+margin_left = 268.381
+margin_top = 226.214
+margin_right = 428.381
+margin_bottom = 386.214
+texture_normal = ExtResource( 6 )
+expand = true
+
+[node name="#FFC0CB" type="TextureButton" parent="PalettePopup/Colors"]
+modulate = Color( 1, 0.752941, 0.796078, 1 )
+margin_left = 460.034
+margin_top = 226.214
+margin_right = 620.034
+margin_bottom = 386.214
+texture_normal = ExtResource( 6 )
+expand = true
+
+[node name="#D2B48C" type="TextureButton" parent="PalettePopup/Colors"]
+modulate = Color( 0.823529, 0.705882, 0.54902, 1 )
+margin_left = 649.034
+margin_top = 226.214
+margin_right = 809.034
+margin_bottom = 386.214
+texture_normal = ExtResource( 6 )
+expand = true
+
+[node name="#C5E17A" type="TextureButton" parent="PalettePopup/Colors"]
+modulate = Color( 0.772549, 0.882353, 0.478431, 1 )
+margin_left = 839.034
+margin_top = 226.214
+margin_right = 999.034
+margin_bottom = 386.214
+texture_normal = ExtResource( 6 )
+expand = true
+
+[node name="#FFFFF0" type="TextureButton" parent="PalettePopup/Colors"]
+modulate = Color( 1, 1, 0.941176, 1 )
+margin_left = 73.4961
+margin_top = 418.214
+margin_right = 233.496
+margin_bottom = 578.214
+texture_normal = ExtResource( 6 )
+expand = true
+
+[node name="#D3D3D3" type="TextureButton" parent="PalettePopup/Colors"]
+modulate = Color( 0.827451, 0.827451, 0.827451, 1 )
+margin_left = 268.381
+margin_top = 418.214
+margin_right = 428.381
+margin_bottom = 578.214
+texture_normal = ExtResource( 6 )
+expand = true
+
+[node name="#C3B1E1" type="TextureButton" parent="PalettePopup/Colors"]
+modulate = Color( 0.764706, 0.694118, 0.882353, 1 )
+margin_left = 460.034
+margin_top = 418.214
+margin_right = 620.034
+margin_bottom = 578.214
+texture_normal = ExtResource( 6 )
+expand = true
+
+[node name="#B0C4DE" type="TextureButton" parent="PalettePopup/Colors"]
+modulate = Color( 0.690196, 0.768627, 0.870588, 1 )
+margin_left = 649.034
+margin_top = 418.214
+margin_right = 809.034
+margin_bottom = 578.214
+texture_normal = ExtResource( 6 )
+expand = true
+
+[node name="#D1E231" type="TextureButton" parent="PalettePopup/Colors"]
+modulate = Color( 0.819608, 0.886275, 0.192157, 1 )
+margin_left = 839.034
+margin_top = 418.214
+margin_right = 999.034
+margin_bottom = 578.214
+texture_normal = ExtResource( 6 )
+expand = true
+
+[node name="CancelPalettePopup" type="TextureButton" parent="PalettePopup"]
+modulate = Color( 0.584314, 0.584314, 0.584314, 1 )
+margin_left = 33.4961
+margin_top = 633.616
+margin_right = 264.496
+margin_bottom = 707.616
+texture_normal = ExtResource( 4 )
+texture_pressed = ExtResource( 2 )
+expand = true
+
+[connection signal="pressed" from="AddPartOfSpeechButton" to="." method="_on_AddPartOfSpeechButton_pressed"]
+[connection signal="pressed" from="BackButton" to="." method="_on_BackButton_pressed"]
+[connection signal="pressed" from="PartOfSpeechPopup/Cancel" to="." method="_on_Cancel_pressed"]
+[connection signal="pressed" from="PartOfSpeechPopup/Color" to="." method="_on_Color_pressed"]
+[connection signal="pressed" from="PartOfSpeechPopup/Add" to="." method="_on_Add_pressed"]
+[connection signal="pressed" from="PalettePopup/Colors/#FFFACD" to="." method="_on_FFFACD_pressed"]
+[connection signal="pressed" from="PalettePopup/Colors/#FFDAB9" to="." method="_on_FFDAB9_pressed"]
+[connection signal="pressed" from="PalettePopup/Colors/#A7C7E7" to="." method="_on_A7C7E7_pressed"]
+[connection signal="pressed" from="PalettePopup/Colors/#98FB98" to="." method="_on_98FB98_pressed"]
+[connection signal="pressed" from="PalettePopup/Colors/#D8BFD8" to="." method="_on_D8BFD8_pressed"]
+[connection signal="pressed" from="PalettePopup/Colors/#B0E0E6" to="." method="_on_B0E0E6_pressed"]
+[connection signal="pressed" from="PalettePopup/Colors/#F08080" to="." method="_on_F08080_pressed"]
+[connection signal="pressed" from="PalettePopup/Colors/#FFC0CB" to="." method="_on_FFC0CB_pressed"]
+[connection signal="pressed" from="PalettePopup/Colors/#D2B48C" to="." method="_on_D2B48C_pressed"]
+[connection signal="pressed" from="PalettePopup/Colors/#C5E17A" to="." method="_on_C5E17A_pressed"]
+[connection signal="pressed" from="PalettePopup/Colors/#FFFFF0" to="." method="_on_FFFFF0_pressed"]
+[connection signal="pressed" from="PalettePopup/Colors/#D3D3D3" to="." method="_on_D3D3D3_pressed"]
+[connection signal="pressed" from="PalettePopup/Colors/#C3B1E1" to="." method="_on_C3B1E1_pressed"]
+[connection signal="pressed" from="PalettePopup/Colors/#B0C4DE" to="." method="_on_B0C4DE_pressed"]
+[connection signal="pressed" from="PalettePopup/Colors/#D1E231" to="." method="_on_D1E231_pressed"]
+[connection signal="pressed" from="PalettePopup/CancelPalettePopup" to="." method="_on_CancelPalettePopup_pressed"]

@@ -1,0 +1,97 @@
+[gd_scene load_steps=7 format=2]
+
+[ext_resource path="res://JosefinSans-Regular.ttf" type="DynamicFontData" id=1]
+[ext_resource path="res://Sprites/Adding Button.png" type="Texture" id=2]
+[ext_resource path="res://Sprites/Adding Button Pressed.png" type="Texture" id=3]
+[ext_resource path="res://Scripts/GroupButton.gd" type="Script" id=4]
+
+[sub_resource type="DynamicFont" id=1]
+size = 100
+use_filter = true
+font_data = ExtResource( 1 )
+
+[sub_resource type="DynamicFont" id=2]
+size = 70
+use_filter = true
+font_data = ExtResource( 1 )
+
+[node name="Control" type="Control"]
+margin_right = 1080.0
+margin_bottom = 300.0
+rect_min_size = Vector2( 1080, 300 )
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource( 4 )
+
+[node name="GroupButton" type="TextureButton" parent="." groups=["group_buttons"]]
+modulate = Color( 0.576471, 0.403922, 0.882353, 1 )
+margin_right = 1080.0
+margin_bottom = 300.0
+rect_min_size = Vector2( 1080, 300 )
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture_normal = ExtResource( 2 )
+texture_pressed = ExtResource( 3 )
+expand = true
+
+[node name="GroupName" type="Label" parent="."]
+margin_right = 1080.0
+margin_bottom = 100.0
+custom_fonts/font = SubResource( 1 )
+align = 1
+valign = 1
+autowrap = true
+
+[node name="GroupDescription" type="Label" parent="."]
+margin_top = 100.0
+margin_right = 1080.0
+margin_bottom = 200.0
+custom_fonts/font = SubResource( 2 )
+align = 1
+valign = 1
+autowrap = true
+
+[node name="ClearGroupButton" type="TextureButton" parent="."]
+margin_left = 971.181
+margin_top = 112.621
+margin_right = 1032.18
+margin_bottom = 171.621
+mouse_filter = 1
+texture_normal = ExtResource( 2 )
+texture_pressed = ExtResource( 3 )
+expand = true
+
+[node name="DeleteButton" type="TextureButton" parent="."]
+modulate = Color( 0.780392, 0.317647, 0.317647, 1 )
+margin_left = 866.825
+margin_top = 42.8373
+margin_right = 906.825
+margin_bottom = 82.8373
+texture_normal = ExtResource( 2 )
+texture_pressed = ExtResource( 3 )
+expand = true
+
+[node name="EditGroupButton" type="TextureButton" parent="."]
+modulate = Color( 0.509804, 0.898039, 0.976471, 1 )
+margin_left = 787.978
+margin_top = 38.0
+margin_right = 827.978
+margin_bottom = 78.0
+texture_normal = ExtResource( 2 )
+texture_pressed = ExtResource( 3 )
+expand = true
+
+[node name="CheckBox" type="CheckBox" parent="."]
+margin_left = 12.512
+margin_top = 87.584
+margin_right = 36.512
+margin_bottom = 111.584
+rect_scale = Vector2( 5, 5 )
+align = 1
+icon_align = 1
+
+[node name="LongPressTimer" type="Timer" parent="."]
+wait_time = 0.7
+one_shot = true
+
+[connection signal="pressed" from="ClearGroupButton" to="." method="_on_ClearGroupButton_pressed"]
